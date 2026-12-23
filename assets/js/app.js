@@ -22,7 +22,8 @@
     booking: { icon: "i-calendar", titleKey: "modal_booking_title", bodyKey: "modal_booking_body" },
     passorder: { icon: "i-bag", titleKey: "modal_passorder_title", bodyKey: "modal_passorder_body" },
     phone: { icon: "i-phone", titleKey: "modal_phone_title", bodyKey: "modal_phone_body" },
-    map: { icon: "i-pin", titleKey: "modal_map_title", bodyKey: "modal_map_body" }
+    map: { icon: "i-pin", titleKey: "modal_map_title", bodyKey: "modal_map_body" },
+    instagram: { icon: "i-instagram", titleKey: "modal_instagram_title", bodyKey: "modal_instagram_body" }
   };
 
   function t(key) {
@@ -91,6 +92,11 @@
     for (var j = 0; j < ariaNodes.length; j++) {
       var an = ariaNodes[j];
       an.setAttribute("aria-label", t(an.getAttribute("data-i18n-aria")));
+    }
+    var altNodes = document.querySelectorAll("[data-i18n-alt]");
+    for (var a = 0; a < altNodes.length; a++) {
+      var al = altNodes[a];
+      al.setAttribute("alt", t(al.getAttribute("data-i18n-alt")));
     }
 
     var heroImg = $("heroImg");
@@ -369,6 +375,15 @@
     dialogReturnFocus = null;
   }
 
+  function tierHtml(nameKey, priceKey, daysKey, descKey, badgeKey) {
+    var badge = badgeKey ? '<em class="tier-badge">' + esc(t(badgeKey)) + "</em>" : "";
+    return '<div class="tier' + (badgeKey ? " tier-reco" : "") + '">' +
+      '<div class="tier-head"><strong class="tier-name">' + esc(t(nameKey)) + badge + "</strong>" +
+        '<span class="tier-price">' + esc(t(priceKey)) + "</span></div>" +
+      '<div class="tier-meta"><span class="tier-days">' + esc(t(daysKey)) + '</span><span class="tier-desc">' + esc(t(descKey)) + "</span></div>" +
+    "</div>";
+  }
+
   function renderDialog() {
     if (!dialogState) return;
     var ico = $("dialogIco");
@@ -379,13 +394,56 @@
       title.textContent = t("kmong_modal_title");
       var items = t("kmong_modal_items");
       var list = Array.isArray(items) ? items : [];
-      body.innerHTML = "<ul>" + list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
-        '</ul><p class="kfoot">' + esc(t("kmong_modal_footer")) + "</p>";
+      var tiers = '<div class="tiers">' +
+        '<div class="tiers-label">' + esc(t("kmong_tiers_label")) + "</div>" +
+        tierHtml("kmong_tier_basic_name", "kmong_tier_basic_price", "kmong_tier_basic_days", "kmong_tier_basic_desc", null) +
+        tierHtml("kmong_tier_standard_name", "kmong_tier_standard_price", "kmong_tier_standard_days", "kmong_tier_standard_desc", "kmong_tier_standard_badge") +
+        tierHtml("kmong_tier_premium_name", "kmong_tier_premium_price", "kmong_tier_premium_days", "kmong_tier_premium_desc", null) +
+        '<p class="tiers-note">' + esc(t("kmong_price_note")) + "</p>" +
+      "</div>";
+      body.innerHTML = tiers + "<ul>" + list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
+        '</ul><p class="kfoot">' + esc(t("kmong_modal_footer")) + "</p>" +
+        '<div class="dialog-cta-bar"><button type="button" class="dialog-cta" id="kmongInquiryBtn" data-action="inquire">' +
+          '<svg aria-hidden="true"><use href="#i-phone"/></svg><span>' + esc(t("kmong_inquiry_cta")) + "</span></button></div>";
+    } else if (dialogState.type === "inquiry") {
+      ico.innerHTML = '<svg aria-hidden="true"><use href="#i-phone"/></svg>';
+      title.textContent = t("kmong_inquiry_title");
+      body.innerHTML = "<p>" + esc(t("kmong_inquiry_body")) + "</p>" +
+        '<div class="inq-actions">' +
+          '<button type="button" class="dialog-cta" data-action="copy-msg"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>' + esc(t("kmong_inquiry_copy_msg")) + "</span></button>" +
+          '<button type="button" class="dialog-cta secondary" data-action="copy-link"><svg aria-hidden="true"><use href="#i-link"/></svg><span>' + esc(t("kmong_inquiry_copy_link")) + "</span></button>" +
+          '<button type="button" class="dialog-back" data-action="back">' + esc(t("kmong_inquiry_back")) + "</button>" +
+        "</div>";
     } else {
       var cfg = LINK_MODAL[dialogState.key] || LINK_MODAL.booking;
       ico.innerHTML = '<svg aria-hidden="true"><use href="#' + cfg.icon + '"/></svg>';
       title.textContent = t(cfg.titleKey);
       body.innerHTML = "<p>" + esc(t(cfg.bodyKey)) + "</p>";
+    }
+  }
+
+  function onDialogBodyClick(e) {
+    var el = e.target.closest ? e.target.closest("[data-action]") : null;
+    if (!el || !dialogState) return;
+    var action = el.getAttribute("data-action");
+    if (action === "inquire") {
+      dialogState = { type: "inquiry" };
+      renderDialog();
+      var first = document.querySelector('#dialogBody [data-action="copy-msg"]');
+      if (first) first.focus();
+    } else if (action === "back") {
+      dialogState = { type: "kmong" };
+      renderDialog();
+    } else if (action === "copy-msg") {
+      copyText(t("kmong_inquiry_template")).then(function (ok) {
+        showToast(ok ? t("kmong_inquiry_copied_msg") : t("wifi_copy_fail"));
+      });
+    } else if (action === "copy-link") {
+      var code = $("pageUrl");
+      var text = code ? code.textContent.trim() : window.location.href;
+      copyText(text).then(function (ok) {
+        showToast(ok ? t("kmong_inquiry_copied_link") : t("wifi_copy_fail"));
+      });
     }
   }
 
@@ -503,6 +561,8 @@
     if (dialogClose) dialogClose.addEventListener("click", closeDialog);
     var dialogOk = $("dialogOk");
     if (dialogOk) dialogOk.addEventListener("click", closeDialog);
+    var dialogBody = $("dialogBody");
+    if (dialogBody) dialogBody.addEventListener("click", onDialogBodyClick);
 
     var linkBtns = document.querySelectorAll(".link-btn[data-link]");
     for (var i = 0; i < linkBtns.length; i++) {

@@ -38,6 +38,9 @@
   <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></g></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></g></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></g></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19.5h14"/></g></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5H19v5.5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></g></symbol>
 </svg>
 
 <!-- Top bar -->
@@ -64,6 +67,9 @@
   </picture>
   <div class="hero-shade"></div>
   <div class="hero-content">
+    <div class="hero-badge-row">
+      <span class="hero-badge"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="hero_badge"></span></span>
+    </div>
     <span class="eyebrow" data-i18n="brand_eyebrow"></span>
     <h1 class="hero-title" id="heroTitle">
       <span class="hero-title-main" data-i18n="brand_name"></span>
@@ -127,7 +133,13 @@
           <span class="link-txt"><strong data-i18n="act_map"></strong><small data-i18n="act_map_sub"></small></span>
           <svg class="link-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
         </button>
+        <button type="button" class="link-btn link-instagram" data-link="instagram">
+          <span class="link-ico"><svg aria-hidden="true"><use href="#i-instagram"/></svg></span>
+          <span class="link-txt"><strong data-i18n="act_instagram"></strong><small data-i18n="act_instagram_sub"></small></span>
+          <svg class="link-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
       </div>
+      <p class="quicklinks-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="quicklinks_note"></span></p>
     </section>
 
     <!-- Category nav -->
@@ -145,6 +157,55 @@
         <p class="tap-hint"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="tap_hint"></span></p>
       </div>
       <div id="menuRoot"></div>
+    </section>
+
+    <!-- Delivery samples: live QR + print PDF previews -->
+    <section class="samples" id="samples" aria-labelledby="samplesTitle">
+      <h2 class="samples-title" id="samplesTitle" data-i18n="samples_title"></h2>
+      <p class="samples-lede" data-i18n="samples_lede"></p>
+      <div class="samples-grid">
+        <article class="sample-card sample-card-qr">
+          <div class="sample-qr">
+            <img id="sampleQrImg" src="assets/qr-live.svg" alt="QR - https://galgory18.github.io/qr-menu-demo/" width="330" height="330" loading="lazy" decoding="async">
+          </div>
+          <div class="sample-body">
+            <h3 class="sample-name" data-i18n="sample_qr_title"></h3>
+            <p class="sample-desc" data-i18n="sample_qr_desc"></p>
+            <div class="sample-links">
+              <a class="sample-link" href="assets/qr-live.svg" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"/></svg><span data-i18n="sample_qr_cta"></span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sample-card">
+          <div class="sample-thumb">
+            <img id="sampleA4Thumb" src="assets/samples/menu_a4_p1.webp" alt="A4" width="520" height="736" loading="lazy" decoding="async" data-i18n-alt="sample_a4_thumb_alt">
+          </div>
+          <div class="sample-body">
+            <h3 class="sample-name" data-i18n="sample_a4_title"></h3>
+            <p class="sample-desc" data-i18n="sample_a4_desc"></p>
+            <div class="sample-links">
+              <a class="sample-link primary" href="assets/samples/saltwave_menu_a4_sample.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"/></svg><span data-i18n="sample_open"></span></a>
+              <a class="sample-link" href="assets/samples/saltwave_menu_a4_sample.pdf" download="saltwave_menu_a4_sample.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="sample_download"></span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sample-card">
+          <div class="sample-thumb sample-thumb-qr">
+            <img id="sampleQrCardThumb" src="assets/samples/qr_card_front.webp" alt="Table QR card" width="420" height="592" loading="lazy" decoding="async" data-i18n-alt="sample_qrcard_thumb_alt">
+          </div>
+          <div class="sample-body">
+            <h3 class="sample-name" data-i18n="sample_qrcard_title"></h3>
+            <p class="sample-desc" data-i18n="sample_qrcard_desc"></p>
+            <div class="sample-links">
+              <a class="sample-link primary" href="assets/samples/saltwave_table_qr_card_sample.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"/></svg><span data-i18n="sample_open"></span></a>
+              <a class="sample-link" href="assets/samples/saltwave_table_qr_card_sample.pdf" download="saltwave_table_qr_card_sample.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="sample_download"></span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="samples-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="sample_note"></span></p>
     </section>
   </div>
 </main>
