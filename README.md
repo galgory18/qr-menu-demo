@@ -49,19 +49,17 @@ products/qr_menu_demo/
 
 ```bash
 cd products/qr_menu_demo
-python3 build/validate_data.py                       # 정적 데이터 검사
+python3 build/validate_data.py                       # 정적 데이터 검사 (i18n·메뉴 완결성)
 python3 -m http.server 8123 --bind 127.0.0.1 &        # 로컬 서빙
-LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu \
-  python3 build/test_site.py --base http://127.0.0.1:8123/ --tag local
+python3 build/test_site.py --base http://127.0.0.1:8123/ --tag local
 # 실 URL 검증(배포 후)
-LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu \
-  python3 build/test_site.py --base https://galgory18.github.io/qr-menu-demo/ --tag live
+python3 build/test_site.py --base https://galgory18.github.io/qr-menu-demo/ --tag live
 ```
 
-배포 후 실 URL 검증 결과는 `build/test_report_live.json` 에 저장됩니다.
+배포 후 실 URL 검증 결과는 `build/test_report_live.json` 에 저장됩니다. (101개 체크: HTTP 200 · 콘솔/페이지/실패 요청 0 · 4개 언어 전환 실측 · 메뉴 상세 시트 · Wi-Fi 원탭 복사 · 안내 모달 · 390×844 가로 넘침 0px)
 
 ## 배포
 
-- 저장소: `galgory18/qr-menu-demo` (Public) · Pages: `main / (root)`
-- 업로드 대상: `index.html`, `assets/**` (build/·screenshots/·submission/ 제외)
-- 업로드 후 브라우저 GitHub 세션에서 발급한 fine-grained PAT(1일 만료)는 **사용 직후 삭제 + HTTP 401 확인 + vault 삭제**까지 완료했습니다.
+- 저장소: `galgory18/qr-menu-demo` (Public) · Pages: `main / (root)` · HTTPS 적용
+- 업로드 대상: `index.html`, `README.md`, `assets/**` (build/·screenshots/·submission/ 제외)
+- QR 코드(인쇄 PDF·테이블 QR 카드)는 모두 위 라이브 URL을 가리키며, 300dpi 렌더에서 디코드 일치를 확인했습니다.
