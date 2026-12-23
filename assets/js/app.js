@@ -313,6 +313,7 @@
         '<span class="sheet-handle" aria-hidden="true"></span>' +
       "</div>" +
       '<div class="sheet-body">' +
+        '<div class="sheet-notice" id="sheetPreviewNotice" role="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>' + esc(t("sheet_preview_notice")) + "</span></div>" +
         '<div class="sheet-badges">' + badges + "</div>" +
         '<h2 class="sheet-title" id="sheetTitle">' + esc(name) + "</h2>" +
         '<p class="sheet-desc">' + esc(desc) + "</p>" +
@@ -375,12 +376,12 @@
     dialogReturnFocus = null;
   }
 
-  function tierHtml(nameKey, priceKey, daysKey, descKey, badgeKey) {
+  function tierHtml(nameKey, priceKey, daysKey, revKey, descKey, badgeKey) {
     var badge = badgeKey ? '<em class="tier-badge">' + esc(t(badgeKey)) + "</em>" : "";
     return '<div class="tier' + (badgeKey ? " tier-reco" : "") + '">' +
       '<div class="tier-head"><strong class="tier-name">' + esc(t(nameKey)) + badge + "</strong>" +
         '<span class="tier-price">' + esc(t(priceKey)) + "</span></div>" +
-      '<div class="tier-meta"><span class="tier-days">' + esc(t(daysKey)) + '</span><span class="tier-desc">' + esc(t(descKey)) + "</span></div>" +
+      '<div class="tier-meta"><span class="tier-days">' + esc(t(daysKey)) + '</span><span class="tier-rev">' + esc(t(revKey)) + '</span><span class="tier-desc">' + esc(t(descKey)) + "</span></div>" +
     "</div>";
   }
 
@@ -396,19 +397,29 @@
       var list = Array.isArray(items) ? items : [];
       var tiers = '<div class="tiers">' +
         '<div class="tiers-label">' + esc(t("kmong_tiers_label")) + "</div>" +
-        tierHtml("kmong_tier_basic_name", "kmong_tier_basic_price", "kmong_tier_basic_days", "kmong_tier_basic_desc", null) +
-        tierHtml("kmong_tier_standard_name", "kmong_tier_standard_price", "kmong_tier_standard_days", "kmong_tier_standard_desc", "kmong_tier_standard_badge") +
-        tierHtml("kmong_tier_premium_name", "kmong_tier_premium_price", "kmong_tier_premium_days", "kmong_tier_premium_desc", null) +
+        tierHtml("kmong_tier_basic_name", "kmong_tier_basic_price", "kmong_tier_basic_days", "kmong_tier_basic_rev", "kmong_tier_basic_desc", null) +
+        tierHtml("kmong_tier_standard_name", "kmong_tier_standard_price", "kmong_tier_standard_days", "kmong_tier_standard_rev", "kmong_tier_standard_desc", "kmong_tier_standard_badge") +
+        tierHtml("kmong_tier_premium_name", "kmong_tier_premium_price", "kmong_tier_premium_days", "kmong_tier_premium_rev", "kmong_tier_premium_desc", null) +
         '<p class="tiers-note">' + esc(t("kmong_price_note")) + "</p>" +
       "</div>";
-      body.innerHTML = tiers + "<ul>" + list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
+      var cond = '<div class="kmong-cond">' +
+        '<div class="kmong-cond-title">' + esc(t("kmong_cond_title")) + "</div>" +
+        '<dl class="kmong-cond-list">' +
+          "<div><dt>" + esc(t("kmong_cond_rev_label")) + "</dt><dd>" + esc(t("kmong_cond_rev_val")) + "</dd></div>" +
+          "<div><dt>" + esc(t("kmong_cond_edit_label")) + "</dt><dd>" + esc(t("kmong_cond_edit_val")) + "</dd></div>" +
+          "<div><dt>" + esc(t("kmong_cond_fee_label")) + "</dt><dd>" + esc(t("kmong_cond_fee_val")) + "</dd></div>" +
+        "</dl></div>";
+      body.innerHTML = tiers + cond + '<ul class="kmong-items">' + list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
         '</ul><p class="kfoot">' + esc(t("kmong_modal_footer")) + "</p>" +
-        '<div class="dialog-cta-bar"><button type="button" class="dialog-cta" id="kmongInquiryBtn" data-action="inquire">' +
+        '<div class="dialog-cta-bar">' +
+          '<p class="kmong-stage-note" id="kmongStageNote" role="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>' + esc(t("kmong_demo_stage_notice")) + "</span></p>" +
+          '<button type="button" class="dialog-cta" id="kmongInquiryBtn" data-action="inquire">' +
           '<svg aria-hidden="true"><use href="#i-phone"/></svg><span>' + esc(t("kmong_inquiry_cta")) + "</span></button></div>";
     } else if (dialogState.type === "inquiry") {
       ico.innerHTML = '<svg aria-hidden="true"><use href="#i-phone"/></svg>';
       title.textContent = t("kmong_inquiry_title");
-      body.innerHTML = "<p>" + esc(t("kmong_inquiry_body")) + "</p>" +
+      body.innerHTML = '<div class="inq-notice" id="inqStageNotice" role="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>' + esc(t("kmong_demo_stage_notice")) + "</span></div>" +
+        "<p>" + esc(t("kmong_inquiry_body")) + "</p>" +
         '<div class="inq-actions">' +
           '<button type="button" class="dialog-cta" data-action="copy-msg"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>' + esc(t("kmong_inquiry_copy_msg")) + "</span></button>" +
           '<button type="button" class="dialog-cta secondary" data-action="copy-link"><svg aria-hidden="true"><use href="#i-link"/></svg><span>' + esc(t("kmong_inquiry_copy_link")) + "</span></button>" +
