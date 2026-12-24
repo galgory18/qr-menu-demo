@@ -18,6 +18,8 @@
   var dialogReturnFocus = null;
   var toastTimer = null;
 
+  var KMONG_URL = "https://kmong.com/gig/977113";
+
   var LINK_MODAL = {
     booking: { icon: "i-calendar", titleKey: "modal_booking_title", bodyKey: "modal_booking_body" },
     passorder: { icon: "i-bag", titleKey: "modal_passorder_title", bodyKey: "modal_passorder_body" },
@@ -411,17 +413,19 @@
         "</dl></div>";
       body.innerHTML = tiers + cond + '<ul class="kmong-items">' + list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
         '</ul><p class="kfoot">' + esc(t("kmong_modal_footer")) + "</p>" +
+        '<div class="kmong-copy-row"><button type="button" class="dialog-back" id="kmongCopyBtn" data-action="inquire">' + esc(t("kmong_inquiry_copy_cta")) + "</button></div>" +
         '<div class="dialog-cta-bar">' +
-          '<p class="kmong-stage-note" id="kmongStageNote" role="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>' + esc(t("kmong_demo_stage_notice")) + "</span></p>" +
-          '<button type="button" class="dialog-cta" id="kmongInquiryBtn" data-action="inquire">' +
-          '<svg aria-hidden="true"><use href="#i-phone"/></svg><span>' + esc(t("kmong_inquiry_cta")) + "</span></button></div>";
+          '<p class="kmong-stage-note" id="kmongStageNote" role="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>' + esc(t("kmong_live_notice")) + "</span></p>" +
+          '<a class="dialog-cta" id="kmongInquiryBtn" href="' + KMONG_URL + '" target="_blank" rel="noopener noreferrer">' +
+          '<svg aria-hidden="true"><use href="#i-external"/></svg><span>' + esc(t("kmong_inquiry_cta")) + "</span></a></div>";
     } else if (dialogState.type === "inquiry") {
-      ico.innerHTML = '<svg aria-hidden="true"><use href="#i-phone"/></svg>';
+      ico.innerHTML = '<svg aria-hidden="true"><use href="#i-external"/></svg>';
       title.textContent = t("kmong_inquiry_title");
-      body.innerHTML = '<div class="inq-notice" id="inqStageNotice" role="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>' + esc(t("kmong_demo_stage_notice")) + "</span></div>" +
+      body.innerHTML = '<div class="inq-notice" id="inqStageNotice" role="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>' + esc(t("kmong_live_notice")) + "</span></div>" +
         "<p>" + esc(t("kmong_inquiry_body")) + "</p>" +
         '<div class="inq-actions">' +
-          '<button type="button" class="dialog-cta" data-action="copy-msg"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>' + esc(t("kmong_inquiry_copy_msg")) + "</span></button>" +
+          '<a class="dialog-cta" id="kmongInquiryOpen" href="' + KMONG_URL + '" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-external"/></svg><span>' + esc(t("kmong_inquiry_cta")) + "</span></a>" +
+          '<button type="button" class="dialog-cta secondary" data-action="copy-msg"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>' + esc(t("kmong_inquiry_copy_msg")) + "</span></button>" +
           '<button type="button" class="dialog-cta secondary" data-action="copy-link"><svg aria-hidden="true"><use href="#i-link"/></svg><span>' + esc(t("kmong_inquiry_copy_link")) + "</span></button>" +
           '<button type="button" class="dialog-back" data-action="back">' + esc(t("kmong_inquiry_back")) + "</button>" +
         "</div>";

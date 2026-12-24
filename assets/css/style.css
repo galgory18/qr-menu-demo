@@ -752,6 +752,8 @@ h1, h2, h3, p, dl, dd, dt { margin: 0; }
   color: var(--sea-deep);
   text-decoration: underline;
 }
+.kmong-copy-row { margin: 0 0 2px; text-align: center; }
+.kmong-copy-row .dialog-back { margin-top: 4px; }
 
 /* ---------- Sample previews ---------- */
 .samples {
